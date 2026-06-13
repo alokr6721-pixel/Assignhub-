@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden w-full max-w-full">
+<head>
+    <meta charset="UTF-8">
+    <!-- Prevents unwanted user-scaling shifts while ensuring absolute scale stability across all touch-enabled devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>Assign Hub | CCDS Student Platform</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                screens: {
+                    'xs': '320px',
+                    'sm': '640px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1440px',
+                },
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        space: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                            950: '#030712'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out infinite 3s',
+                        'wave': 'wave 2.5s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        wave: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(-15deg)' },
+                            '50%': { transform: 'rotate(10deg)' },
+                            '75%': { transform: 'rotate(-10deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Block all viewport overflow bugs */
+        html, body {
+            overflow-x: hidden !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            position: relative;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        /* Glassmorphism utility classes */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .glass-nav {
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-modal {
+            background: rgba(10, 15, 30, 0.95);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Float animation class helper */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 6s ease-in-out infinite 3s;
+        }
+        .animate-wave {
+            animation: wave 2s infinite;
+            transform-origin: 70% 70%;
+        }
+
+        /* Advanced auto-fit grids utilizing CSS minmax to ensure layout alignment across all screen breakpoints */
+        .grid-members-fluid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        }
+
+        .grid-subjects-fluid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+        }
+
+        .grid-updates-fluid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        }
+
+        /* Touch interaction optimizations */
+        button, a {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="bg-brand-950 text-slate-100 font-sans selection:bg-brand-500 selection:text-white min-h-screen relative w-full overflow-x-hidden">
+
+    <!-- Ambient background light fields -->
+    <div class="absolute top-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-brand-600/10 rounded-full blur-[100px] sm:blur-[120px] pointer-events-none -z-10 animate-pulse-slow"></div>
+    <div class="absolute top-[40%] right-10 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-indigo-500/5 rounded-full blur-[100px] sm:blur-[150px] pointer-events-none -z-10 animate-float"></div>
+    <div class="absolute bottom-[20%] left-10 w-[250px] sm:w-[450px] h-[250px] sm:h-[450px] bg-violet-600/5 rounded-full blur-[90px] sm:blur-[130px] pointer-events-none -z-10 animate-float-delayed"></div>
+
+    <!-- HEADER SECTION -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Left Side: Brand Logo -->
+            <a href="#" class="flex flex-col select-none group max-w-[70%]">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-white text-sm"></i>
+                    </div>
+                    <span class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-300 bg-clip-text text-transparent font-space truncate">
+                        Assign Hub
+                    </span>
+                </div>
+                <span class="text-[10px] text-slate-400 font-medium tracking-wide mt-0.5 ml-0.5 truncate">
+                    Alok <span class="text-brand-400/90 font-semibold">(Founder)</span>
+                </span>
+            </a>
+
+            <!-- Right Side: Menu Toggle -->
+            <button id="menu-btn" class="p-2 sm:p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 transition-all text-slate-300 focus:outline-none flex items-center justify-center gap-1.5 cursor-pointer relative z-50 group flex-shrink-0" aria-label="Toggle menu">
+                <span class="text-xs font-semibold tracking-wider text-slate-400 group-hover:text-white transition-colors uppercase hidden sm:inline">Menu</span>
+                <i class="fa-solid fa-ellipsis-vertical text-base sm:text-lg transition-transform duration-300 group-hover:rotate-90 px-1 sm:px-0"></i>
+            </button>
+
+        </div>
+
+        <!-- REDESIGNED NAVIGATION POPUP MODAL (STUDENT PROFILE STYLE) -->
+        <div id="nav-dropdown" class="fixed inset-0 bg-brand-950/85 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300 overflow-y-auto">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 w-full max-w-md relative my-auto shadow-2xl transition-transform duration-300 transform scale-95 max-h-[92vh] overflow-y-auto flex flex-col gap-6">
+                
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <!-- Close Modal Button -->
+                <button id="close-menu-btn" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-950 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 transition-all cursor-pointer z-10 flex items-center justify-center h-9 w-9" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+
+                <!-- Navigation Card Header -->
+                <div class="flex flex-col items-center text-center mt-3 select-none">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center text-white text-xl mb-3 shadow-xl shadow-brand-500/20 flex-shrink-0 animate-float">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white font-space">Assign Hub Navigation</h3>
+                    <p class="text-brand-400 font-mono text-xs font-semibold tracking-wider uppercase mt-1">Quick Links Directory</p>
+                </div>
+
+                <!-- Spacing and navigation links in a Profile-Card dynamic layout -->
+                <div class="w-full flex flex-col gap-3.5 text-left mt-2">
+                    <a href="#home" class="nav-link flex items-center gap-4 p-4 bg-slate-950/80 border border-slate-800 hover:border-brand-500/40 hover:bg-slate-900 rounded-2xl group transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400 flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-house text-sm"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-slate-100 text-sm sm:text-base font-bold group-hover:text-brand-400 transition-colors block leading-tight">Home</span>
+                            <span class="text-xs text-slate-400 block tracking-wide mt-0.5 group-hover:text-slate-300 transition-colors">Go to primary hub interface</span>
+                        </div>
+                    </a>
+
+                    <a href="#priority-members" class="nav-link flex items-center gap-4 p-4 bg-slate-950/80 border border-slate-800 hover:border-pink-500/40 hover:bg-slate-900 rounded-2xl group transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-star text-sm"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-slate-100 text-sm sm:text-base font-bold group-hover:text-pink-400 transition-colors block leading-tight">My Priority Members</span>
+                            <span class="text-xs text-slate-400 block tracking-wide mt-0.5 group-hover:text-slate-300 transition-colors">View classmate profiles</span>
+                        </div>
+                    </a>
+
+                    <a href="#subjects" class="nav-link flex items-center gap-4 p-4 bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 hover:bg-slate-900 rounded-2xl group transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-book text-sm"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-slate-100 text-sm sm:text-base font-bold group-hover:text-emerald-400 transition-colors block leading-tight">Subjects</span>
+                            <span class="text-xs text-slate-400 block tracking-wide mt-0.5 group-hover:text-slate-300 transition-colors">Access chapters & prep files</span>
+                        </div>
+                    </a>
+
+                    <a href="#about" class="nav-link flex items-center gap-4 p-4 bg-slate-950/80 border border-slate-800 hover:border-amber-500/40 hover:bg-slate-900 rounded-2xl group transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-user-tie text-sm"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-slate-100 text-sm sm:text-base font-bold group-hover:text-amber-400 transition-colors block leading-tight">About Founder</span>
+                            <span class="text-xs text-slate-400 block tracking-wide mt-0.5 group-hover:text-slate-300 transition-colors">Discover Alok's vision</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Popup card footer -->
+                <div class="border-t border-slate-800/80 pt-4 flex items-center justify-center text-xs text-slate-400 font-bold tracking-wide select-none">
+                    ✅ Safe • Secure • Student-Focused
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-28 pb-14 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 text-center w-full">
+        <!-- Floating Visual elements inside Hero - Hidden completely below large breakpoints to avoid overflow -->
+        <div class="absolute top-12 left-10 text-slate-800 text-6xl select-none font-black animate-float opacity-20 hidden xl:block"><i class="fa-solid fa-calculator"></i></div>
+        <div class="absolute top-24 right-16 text-slate-800 text-6xl select-none font-black animate-float-delayed opacity-20 hidden xl:block"><i class="fa-solid fa-atom"></i></div>
+
+        <!-- Decorative Action Badge -->
+        <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 px-3.5 py-1.5 rounded-full text-brand-300 text-xs sm:text-sm font-semibold tracking-wide mb-6 sm:mb-8 backdrop-blur-sm max-w-full">
+            <span class="flex h-2 w-2 relative flex-shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+            </span>
+            <span class="truncate">Empowering CCDS School Scholars</span>
+        </div>
+
+        <!-- Large Heading -->
+        <h1 class="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6 font-space leading-tight break-words">
+            WELCOME STUDENTS <span class="inline-block animate-wave">👋</span>
+        </h1>
+
+        <!-- Purpose Banner Paragraph -->
+        <p class="max-w-3xl mx-auto text-base xs:text-lg sm:text-2xl text-slate-200 font-semibold leading-relaxed mb-4 sm:mb-6 px-2">
+            Get all subjects' questions, answers, notes, assignments, and important exam materials in one place.
+        </p>
+
+        <!-- Goal Subtext -->
+        <p class="max-w-2xl mx-auto text-xs sm:text-base text-slate-400 leading-relaxed mb-8 sm:mb-12 px-4">
+            The goal is to help students quickly find study materials before exams without searching multiple places. Spend less time hunting for references and more time learning.
+        </p>
+
+        <!-- Core CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto px-4 w-full">
+            <a href="#subjects" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-xl shadow-brand-500/20 hover:shadow-brand-500/30 transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                <span>Browse Study Hub</span>
+                <i class="fa-solid fa-arrow-right text-xs sm:text-sm"></i>
+            </a>
+            <a href="#priority-members" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white font-bold rounded-2xl border border-slate-800 hover:border-slate-700 transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+                <span>View Members</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- MY PRIORITY MEMBERS SECTION -->
+    <section id="priority-members" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-900/60 w-full">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-12 sm:mb-16">
+            <div class="max-w-2xl">
+                <span class="text-brand-400 text-xs sm:text-sm font-bold uppercase tracking-widest font-space">Featured Classmates</span>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-1 sm:mt-2 font-space">
+                    My Priority Members
+                </h2>
+                <p class="text-slate-400 mt-2 sm:mt-3 text-xs sm:text-base leading-relaxed">
+                    Recognizing core members of the CCDS student collective. Tap any card to open their dedicated Hub profile page.
+                </p>
+            </div>
+
+            <!-- Active Instagram Community Link Button -->
+            <a href="https://ig.me/j/Abawk5KkAgR4aCrr/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto self-start lg:self-center px-5 sm:px-6 py-3 bg-gradient-to-r from-purple-500/10 to-indigo-500/10 hover:from-purple-500/25 hover:to-indigo-500/25 border border-indigo-500/30 hover:border-indigo-500/50 rounded-2xl text-indigo-300 hover:text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-indigo-500/5 cursor-pointer flex-shrink-0">
+                <i class="fa-solid fa-users text-xs sm:text-sm"></i>
+                <span>Join Assign Hub Community</span>
+            </a>
+        </div>
+
+        <!-- Real-time search query for priority members -->
+        <div class="mb-8 sm:mb-10 max-w-md w-full">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-slate-500">
+                    <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
+                </span>
+                <input 
+                    type="text" 
+                    id="member-search" 
+                    placeholder="Search by profile name or username..." 
+                    class="w-full bg-slate-900/40 border border-slate-800/80 rounded-2xl py-3.5 sm:py-4 pl-11 pr-4 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all"
+                >
+            </div>
+        </div>
+
+        <!-- Priority Members Grid with Responsive Flexing MinMax structures -->
+        <div id="members-grid" class="grid-members-fluid gap-4 sm:gap-6">
+            <!-- Dynamically populated via JavaScript -->
+        </div>
+
+    </section>
+
+    <!-- SUBJECTS SECTION -->
+    <section id="subjects" class="py-16 sm:py-24 bg-slate-950/40 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-900/60 w-full">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <span class="text-brand-400 text-xs sm:text-sm font-bold uppercase tracking-widest font-space">Curated Course syllabus</span>
+            <h2 class="text-2xl sm:text-5xl font-black mt-1 sm:mt-2 text-white font-space">
+                All Subjects
+            </h2>
+            <p class="text-slate-400 mt-2 sm:mt-4 text-xs sm:text-base px-2">
+                Click any core subject to access its streamlined chapter index, revision guidelines, formulas, and resources.
+            </p>
+        </div>
+
+        <!-- Subject Cards Responsive Fluid Grid Structure -->
+        <div class="grid-subjects-fluid gap-6 sm:gap-8">
+            
+            <!-- Hindi Card -->
+            <div onclick="openSubjectModal('Hindi')" class="group relative glass-card hover:bg-slate-900/70 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[170px] h-full w-full">
+                <div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-amber-600"></div>
+                    <div class="flex items-start justify-between mb-4 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-orange-500/10 flex-shrink-0">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-widest bg-orange-500/10 text-orange-400 px-2.5 py-1 rounded-full font-bold flex-shrink-0">Literature</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-orange-300 transition-colors">Hindi</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-orange-400 mt-6 flex-shrink-0">
+                    <span>Open Chapter Directory</span>
+                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform text-[10px]"></i>
+                </div>
+            </div>
+
+            <!-- English Card -->
+            <div onclick="openSubjectModal('English')" class="group relative glass-card hover:bg-slate-900/70 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[170px] h-full w-full">
+                <div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                    <div class="flex items-start justify-between mb-4 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-blue-500/10 flex-shrink-0">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-widest bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-full font-bold flex-shrink-0">Language</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-blue-300 transition-colors">English</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-blue-400 mt-6 flex-shrink-0">
+                    <span>Open Chapter Directory</span>
+                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform text-[10px]"></i>
+                </div>
+            </div>
+
+            <!-- Science Card -->
+            <div onclick="openSubjectModal('Science')" class="group relative glass-card hover:bg-slate-900/70 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[170px] h-full w-full">
+                <div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 to-teal-600"></div>
+                    <div class="flex items-start justify-between mb-4 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-emerald-500/10 flex-shrink-0">
+                            <i class="fa-solid fa-vial-circle-check"></i>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-widest bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full font-bold flex-shrink-0">Experimental</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Science</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-emerald-400 mt-6 flex-shrink-0">
+                    <span>Open Chapter Directory</span>
+                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform text-[10px]"></i>
+                </div>
+            </div>
+
+            <!-- SST Card -->
+            <div onclick="openSubjectModal('SST')" class="group relative glass-card hover:bg-slate-900/70 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[170px] h-full w-full">
+                <div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-fuchsia-600"></div>
+                    <div class="flex items-start justify-between mb-4 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-purple-500 to-fuchsia-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-purple-500/10 flex-shrink-0">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-widest bg-purple-500/10 text-purple-400 px-2.5 py-1 rounded-full font-bold flex-shrink-0">Social Sci</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-purple-300 transition-colors">SST (Social Science)</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-purple-400 mt-6 flex-shrink-0">
+                    <span>Open Chapter Directory</span>
+                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform text-[10px]"></i>
+                </div>
+            </div>
+
+            <!-- IT Card -->
+            <div onclick="openSubjectModal('IT (Computer)')" class="group relative glass-card hover:bg-slate-900/70 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[170px] h-full w-full">
+                <div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 to-sky-600"></div>
+                    <div class="flex items-start justify-between mb-4 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-sky-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-cyan-500/15 flex-shrink-0">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-widest bg-cyan-500/10 text-cyan-400 px-2.5 py-1 rounded-full font-bold flex-shrink-0">Applied</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">IT (Computer)</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-cyan-400 mt-6 flex-shrink-0">
+                    <span>Open Chapter Directory</span>
+                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform text-[10px]"></i>
+                </div>
+            </div>
+
+            <!-- Moral Science Card -->
+            <div onclick="openSubjectModal('Moral Science')" class="group relative glass-card hover:bg-slate-900/70 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[170px] h-full w-full">
+                <div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-teal-500 to-cyan-600"></div>
+                    <div class="flex items-start justify-between mb-4 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-600 flex items-center justify-center text-white text-lg sm:text-xl shadow-lg shadow-teal-500/10 flex-shrink-0">
+                            <i class="fa-solid fa-hands-praying"></i>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-widest bg-teal-500/10 text-teal-400 px-2.5 py-1 rounded-full font-bold flex-shrink-0">Values</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-teal-300 transition-colors">Moral Science</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-teal-400 mt-6 flex-shrink-0">
+                    <span>Open Chapter Directory</span>
+                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform text-[10px]"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REGULAR UPDATES SECTION -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-900/60 w-full">
+        
+        <div class="mb-10 sm:mb-14">
+            <span class="text-brand-400 text-xs sm:text-sm font-bold uppercase tracking-widest font-space">Feed Broadcast</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1 sm:mt-2 font-space">
+                Regular Updates
+            </h2>
+            <p class="text-slate-400 mt-2 text-xs sm:text-base">
+                Track newly published questions, chapter notes, assignments, and curriculum maps in real-time.
+            </p>
+        </div>
+
+        <div class="grid-updates-fluid gap-4 sm:gap-6">
+            
+            <!-- Update Card 1 (Important Questions For Your Exam) -->
+            <div onclick="showToast('Questions Available Soon 📚')" class="glass-card hover:border-brand-500/40 p-5 sm:p-6 rounded-2xl relative overflow-hidden transition-colors duration-200 flex flex-col justify-between h-full w-full cursor-pointer group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400 flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-file-invoice text-sm sm:text-base"></i>
+                        </div>
+                        <div class="text-[10px] font-semibold text-brand-400 flex items-center gap-1 bg-brand-500/5 px-2 py-0.5 rounded-md flex-shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>
+                            <span>Recent</span>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-sm sm:text-base text-slate-200 mb-2 group-hover:text-brand-300 transition-colors font-space">Important Questions For Your Exam</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Prepare for your exams with important and frequently asked questions selected for students.</p>
+                </div>
+                <span class="text-[9px] font-bold text-slate-500 tracking-wider uppercase bg-slate-950/50 px-2 py-1 rounded self-start mt-2">Exams</span>
+            </div>
+
+            <!-- Update Card 2 (Latest Updates) -->
+            <div onclick="showToast('Updates Coming Soon 🚀')" class="glass-card hover:border-brand-500/40 p-5 sm:p-6 rounded-2xl relative overflow-hidden transition-colors duration-200 flex flex-col justify-between h-full w-full cursor-pointer group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-list-check text-sm sm:text-base"></i>
+                        </div>
+                        <div class="text-[10px] font-semibold text-indigo-400 flex items-center gap-1 bg-indigo-500/5 px-2 py-0.5 rounded-md flex-shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                            <span>1d ago</span>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-sm sm:text-base text-slate-200 mb-2 group-hover:text-brand-300 transition-colors font-space">Latest Updates</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Stay informed about the newest features, improvements, resources, and announcements added to Assign Hub.</p>
+                </div>
+                <span class="text-[9px] font-bold text-slate-500 tracking-wider uppercase bg-slate-950/50 px-2 py-1 rounded self-start mt-2">Announcements</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT FOUNDER SECTION -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-900 w-full">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <div class="lg:col-span-7">
+                <span class="text-brand-400 text-xs sm:text-sm font-bold uppercase tracking-widest font-space">Vision & Inspiration</span>
+                <h2 class="text-2xl sm:text-5xl font-black mt-1 sm:mt-2 text-white font-space mb-4 sm:mb-6">
+                    About Founder
+                </h2>
+                
+                <p class="text-slate-300 text-sm sm:text-lg leading-relaxed mb-6 sm:mb-8">
+                    "My name is Alok and I am the founder of Assign Hub. As a student myself, I understand the challenges of finding all academic resources in one place. I created Assign Hub to give students easy, instant access to all subjects, notes, and exam prep materials. My goal is to help every learner succeed effortlessly."
+                </p>
+
+                <!-- Profile Data Grid (Age parameters fully removed) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-900/40 border border-slate-900 rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8 w-full">
+                    <div>
+                        <span class="text-[9px] sm:text-[10px] text-slate-500 block uppercase font-bold tracking-wider">Founder Name</span>
+                        <span class="text-slate-100 font-bold text-sm sm:text-base mt-0.5 block">Alok</span>
+                    </div>
+                    <div>
+                        <span class="text-[9px] sm:text-[10px] text-slate-500 block uppercase font-bold tracking-wider">Role</span>
+                        <span class="text-brand-400 font-bold text-sm sm:text-base mt-0.5 block">Founder of Assign Hub</span>
+                    </div>
+                </div>
+
+                <!-- Connect Instagram -->
+                <a href="https://www.instagram.com/alok.69__?igsh=YjhqZnVkeXoyN2tm" target="_blank" rel="noopener noreferrer" class="inline-flex w-full sm:w-auto px-5 sm:px-6 py-3.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-200 hover:text-white rounded-2xl font-bold text-sm transition-all items-center justify-center gap-2.5 cursor-pointer">
+                    <i class="fa-brands fa-instagram text-pink-500 text-base sm:text-lg animate-pulse"></i>
+                    <span>Connect on Instagram</span>
+                </a>
+            </div>
+
+            <!-- Custom 3D styled decorative container -->
+            <div class="lg:col-span-5 flex justify-center w-full">
+                <div class="relative w-full max-w-sm aspect-square rounded-3xl bg-gradient-to-tr from-brand-500 to-violet-700 p-0.5 shadow-2xl shadow-brand-500/5 group overflow-hidden">
+                    <div class="w-full h-full bg-brand-950 rounded-[22px] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                        
+                        <div class="absolute -top-12 -left-12 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-violet-500/10 rounded-full blur-2xl"></div>
+
+                        <div class="z-10 flex flex-col justify-between h-full w-full">
+                            <div>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <i class="fa-solid fa-shield-halved text-brand-400 text-lg sm:text-xl"></i>
+                                    <h3 class="text-lg sm:text-xl font-bold text-white font-space">Privacy & Trust</h3>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed mb-6">
+                                    Your privacy is important to us. Assign Hub is a safe platform for students, and we work to keep your information secure.
+                                </p>
+
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i class="fa-solid fa-file-contract text-brand-400 text-lg sm:text-xl"></i>
+                                    <h3 class="text-lg sm:text-xl font-bold text-white font-space">Terms & Conditions</h3>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Use Assign Hub responsibly and for educational purposes only.
+                                </p>
+                            </div>
+
+                            <div class="border-t border-slate-900/60 pt-4 flex items-center justify-between w-full">
+                                <span class="text-[11px] sm:text-xs text-brand-400 font-bold tracking-wide">
+                                    ✅ Safe • Secure • Student-Focused
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRIVACY & SUPPORT SECTION -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center relative z-10 border-t border-slate-900 w-full">
+        
+        <div class="bg-slate-900/30 border border-slate-900 rounded-3xl p-6 xs:p-8 sm:p-12 backdrop-blur-md relative overflow-hidden w-full">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-0.5 bg-gradient-to-r from-transparent via-brand-500 to-transparent"></div>
+
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-400 mx-auto mb-4 sm:mb-6 flex-shrink-0">
+                <i class="fa-solid fa-envelope-open-text text-xl sm:text-2xl"></i>
+            </div>
+
+            <h2 class="text-xl sm:text-3xl font-extrabold text-white mb-3 sm:mb-4 font-space px-1 leading-tight">
+                Need help, feedback, updates, or have any questions?
+            </h2>
+
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed max-w-xl mx-auto mb-6 sm:mb-8 px-2">
+                Do you have recommendations for Assign Hub or want to request custom syllabus answers? Contact us through email. Phone support is not available to protect student privacy.
+            </p>
+
+            <!-- Direct Founder Contact Block -->
+            <div class="mt-8 pt-6 max-w-lg mx-auto text-center">
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4 px-2">
+                    Have a question, suggestion, feedback, update request, or want to report an issue? Feel free to contact me directly by email.
+                </p>
+                <a href="mailto:assignhub6721@gmail.com" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-brand-500/10 hover:shadow-brand-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer w-full sm:w-auto">
+                    <i class="fa-solid fa-paper-plane text-xs sm:text-sm"></i>
+                    <span>📧 Contact Alok</span>
+                </a>
+            </div>
+
+            <p class="text-[10px] sm:text-xs text-slate-500 mt-5 sm:mt-6 font-medium">
+                *The active mailing routing channel will be configured soon.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-950 border-t border-slate-900 py-10 sm:py-12 relative z-10 text-center w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4 sm:gap-6">
+            
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-white text-[10px]"></i>
+                </div>
+                <span class="text-base sm:text-lg font-bold text-white tracking-tight font-space flex-shrink-0">Assign Hub</span>
+            </div>
+
+            <p class="text-slate-400 text-xs sm:text-sm max-w-md leading-relaxed px-4">
+                Empowering CCDS School students with streamlined resources in one digital home.
+            </p>
+
+            <div class="text-[11px] sm:text-xs text-slate-500 flex flex-col sm:flex-row gap-2 sm:gap-6 mt-2 items-center">
+                <span>© 2026 Assign Hub. All rights reserved.</span>
+                <span class="hidden sm:inline text-slate-700">•</span>
+                <span class="text-brand-400 font-semibold">Developed by Alok</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- DEDICATED STUDENT PROFILE PAGE MODAL -->
+    <div id="profile-modal" class="fixed inset-0 bg-brand-950/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 xs:p-6 sm:p-8 w-full max-w-md relative my-auto shadow-2xl transition-transform duration-300 transform scale-95 max-h-[92vh] overflow-y-auto">
+            
+            <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
+
+            <!-- Close Modal -->
+            <button onclick="closeProfileModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-950 border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-all cursor-pointer z-10">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+
+            <!-- Card Content inside Profile page -->
+            <div class="flex flex-col items-center text-center mt-4">
+                <div id="modal-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center text-white font-black text-3xl sm:text-4xl mb-3 sm:mb-4 shadow-xl shadow-brand-500/15 flex-shrink-0">
+                    S
+                </div>
+                <h3 id="modal-name" class="text-xl sm:text-2xl font-black text-white font-space truncate max-w-full px-2">Student Name</h3>
+                <p id="modal-handle" class="text-brand-400 font-mono text-xs sm:text-sm mt-0.5 truncate max-w-full">@username</p>
+                
+                <p id="modal-desc" class="text-xs sm:text-sm text-slate-300 mt-4 px-2 sm:px-4 leading-relaxed italic font-sans">
+                    "Innovative mindset striving towards educational excellence."
+                </p>
+
+                <!-- Required Stack Information display -->
+                <div class="w-full flex flex-col gap-2.5 mt-6 sm:mt-8 text-left">
+                    <div class="flex items-center gap-3.5 p-3 sm:p-3.5 bg-slate-950/60 border border-slate-800/80 rounded-2xl">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400 text-xs sm:text-sm flex-shrink-0">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-[9px] sm:text-[10px] text-slate-500 block uppercase font-bold tracking-wider leading-none mb-0.5">Institution</span>
+                            <span class="text-slate-200 text-xs sm:text-sm font-bold truncate block">🏫 CCDS School Student</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3.5 p-3 sm:p-3.5 bg-slate-950/60 border border-slate-800/80 rounded-2xl">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400 text-xs sm:text-sm flex-shrink-0">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-[9px] sm:text-[10px] text-slate-500 block uppercase font-bold tracking-wider leading-none mb-0.5">Privilege Tier</span>
+                            <span class="text-slate-200 text-xs sm:text-sm font-bold truncate block">📚 Assign Hub Community Member</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Open Instagram button -->
+                <a id="modal-ig-link" href="#" target="_blank" class="w-full mt-6 sm:mt-8 py-3.5 bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-bold rounded-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-pink-600/15 transition-all text-sm">
+                    <i class="fa-brands fa-instagram text-base"></i>
+                    <span>View Instagram Profile</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SUBJECT CHAPTERS DIRECTORY MODAL -->
+    <div id="subject-modal" class="fixed inset-0 bg-brand-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 z-50 hidden opacity-0 transition-all duration-300">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] transition-transform duration-300 transform scale-95">
+            
+            <!-- Header bar dynamically styled -->
+            <div id="subject-modal-header" class="p-5 sm:p-8 bg-gradient-to-r from-brand-500 to-indigo-600 text-white relative flex-shrink-0">
+                <button onclick="closeSubjectModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-black/20 hover:bg-black/40 text-white transition-all cursor-pointer">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+                <span class="text-white/80 text-[10px] sm:text-xs font-bold uppercase tracking-widest font-space">Syllabus Index</span>
+                <h3 id="subject-modal-title" class="text-xl sm:text-3xl font-black mt-0.5 sm:mt-1 font-space truncate pr-8">Subject Title</h3>
+                <p id="subject-modal-subtitle" class="text-white/95 text-[11px] sm:text-sm mt-1 sm:mt-2">Resource directory mapping chapters 1-10.</p>
+            </div>
+
+            <!-- Directory Content (Chapters 1-10) -->
+            <div class="p-4 sm:p-8 overflow-y-auto flex-1 bg-slate-900">
+                <h4 class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Course Syllabus Breakdown</h4>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="chapters-container">
+                    <!-- Configured and rendered via JS -->
+                </div>
+
+                <!-- Showcase card for study items -->
+                <div class="mt-6 sm:mt-8 p-4 sm:p-5 bg-slate-950/70 border border-slate-800/80 rounded-2xl">
+                    <div class="flex items-center gap-2 mb-2 text-brand-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Platform Resources</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        We have loaded actual study materials from Google Drive for SST, Moral Science, Science, IT (Computer), English (Poorvi, Channel, Context), and Hindi (NCERT, Yashvi). Click these verified chapters to open their direct Drive guides!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer control -->
+            <div class="p-4 bg-slate-950 border-t border-slate-800/60 flex items-center justify-between text-[10px] sm:text-xs flex-shrink-0 w-full">
+                <span class="text-slate-500 font-semibold uppercase tracking-wider hidden xs:inline">Assign Hub Academic Files</span>
+                <button onclick="closeSubjectModal()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-slate-200 font-semibold cursor-pointer ml-auto xs:ml-0">
+                    Close Directory
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST CONTAINER -->
+    <div id="toast-container" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 hidden opacity-0 transition-all duration-300 max-w-[calc(100vw-2rem)]">
+        <div class="bg-slate-900 border-2 border-brand-500/30 text-white rounded-2xl px-4 sm:px-6 py-3.5 shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <div class="w-8 h-8 rounded-lg bg-brand-500/20 flex items-center justify-center text-brand-400 flex-shrink-0">
+                <i class="fa-solid fa-star animate-spin text-xs"></i>
+            </div>
+            <div class="overflow-hidden">
+                <p id="toast-message" class="font-bold text-xs sm:text-sm text-slate-100 leading-tight">Toast notification message</p>
+                <p class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5">Assign Hub Portal Updates</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REAL-TIME INTERACTION LOGIC & USER DATASETS -->
+    <script>
+        // Array of updated priority student member profiles with restored introductions (Total 20 members)
+        const priorityMembers = [
+            { username: 'ibrahimneveragainn', name: 'Ibrahim S.', desc: 'I am a curious and creative student who enjoys coding and learning how technology works. I like solving problems, creating new things, and challenging myself to learn skills beyond the classroom. Coding has taught me patience, logical thinking, and the importance of never giving up when something seems difficult. I believe that every challenge is an opportunity to learn and improve.', initial: 'I', gradient: 'from-orange-500 to-red-600' },
+            { username: 'reyanshraj660', name: 'Reyansh Raj', desc: 'I am a friendly and ambitious student who enjoys learning new things and taking part in different activities. I believe in hard work and continuous growth.', initial: 'R', gradient: 'from-indigo-500 to-cyan-500' },
+            { username: 'shrxyas._.18', name: 'Shreyas', desc: 'I am a dedicated student who enjoys learning new things and improving myself every day. I believe in staying positive, working hard, and making the most of every opportunity.', initial: 'S', gradient: 'from-pink-500 to-rose-500' },
+            { username: 'its_me_adarsh_188', name: 'Adarsh', desc: 'I am a friendly and ambitious person who enjoys exploring new ideas and developing new skills. I believe that consistency and determination are the keys to success.', initial: 'A', gradient: 'from-purple-600 to-indigo-600' },
+            { username: '_angle__071', name: 'Angel', desc: 'I enjoy learning, helping others, and making meaningful memories. I believe in staying kind, respectful, and focused on achieving my goals through hard work.', initial: 'A', gradient: 'from-teal-400 to-emerald-500' },
+            { username: 'dzx_zzz__', name: 'Dev', desc: 'I am a calm and creative individual who likes discovering new interests and challenges. I believe every experience teaches something valuable and helps us grow.', initial: 'D', gradient: 'from-amber-400 to-orange-500' },
+            { username: 'artsy.akriti77', name: 'Akriti', desc: 'I enjoy expressing creativity and learning new things. I believe in staying confident, positive, and dedicated while continuously working towards personal growth.', initial: 'A', gradient: 'from-fuchsia-500 to-pink-600' },
+            { username: 'iam_mayank_singh_rajput_52275', name: 'Mayank Rajput', desc: 'I am a determined student who values discipline, hard work, and self-improvement. I enjoy learning from experiences and striving to become better every day.', initial: 'M', gradient: 'from-violet-600 to-purple-800' },
+            { username: 'its_me_naitik17', name: 'Naitik', desc: 'I am a curious learner who enjoys exploring new opportunities and gaining knowledge. I believe in staying focused, positive, and committed to my goals.', initial: 'N', gradient: 'from-sky-400 to-blue-600' },
+            { username: 'neend_ki.nashedi.hu._', name: 'neend_ki.nashedi.hu._', desc: 'I am a cheerful and easygoing person who enjoys spending time with friends and learning new things. I believe in maintaining a positive attitude in life.', initial: 'N', gradient: 'from-indigo-400 to-purple-600' },
+            { username: 'its_me_ibrahim_35', name: 'Ibrahim H.', desc: 'I am a motivated student who enjoys learning and taking on new challenges. I believe that dedication and consistency help turn goals into achievements.', initial: 'I', gradient: 'from-rose-400 to-orange-500' },
+            { username: 'shuffle_with_akveera', name: 'Akveera', desc: 'I am a creative and passionate person who loves expressing myself through dance. Dancing brings me joy, confidence, and motivation. I enjoy learning new things, improving my skills, and making every day meaningful.', initial: 'A', gradient: 'from-pink-500 to-violet-600' },
+            { username: 'tris_hna010', name: 'Trishna', desc: 'I am a positive and hardworking student who likes discovering new interests and improving my skills. I believe every small effort contributes to success.', initial: 'T', gradient: 'from-emerald-400 to-teal-500' },
+            { username: 'tryambak588', name: 'Tryambak', desc: 'I enjoy learning, exploring new ideas, and challenging myself to improve. I believe that patience, discipline, and determination are important qualities in life.', initial: 'T', gradient: 'from-amber-500 to-rose-500' },
+            { username: 'shivshakti_devotee_sham_', name: 'Sham Devotee', desc: 'I am a focused and dedicated person who values respect, learning, and personal growth. I believe in staying true to my goals and working hard.', initial: 'S', gradient: 'from-sky-500 to-indigo-600' },
+            { username: 'xio._.him', name: 'Aksh', desc: 'I am Aksh from Class 7D. My hobbies are playing games, reading books, and participating in sports. My goal is to become a cardiologist in the future. I am an ambivert with a humble personality and consider myself an above-average student.', initial: 'A', gradient: 'from-purple-500 to-pink-500' },
+            { username: 'nvm.aadhya_', name: 'Aadhya', desc: 'A quiet observer with a creative and passionate soul. I enjoy expressing myself through Kathak, where I turn emotions, experiences, and challenges into art. Over the years, I have won multiple prizes and learned valuable lessons through dance. I believe in respecting others, learning from everyone, and focusing on becoming a better version of myself each day.', initial: 'A', gradient: 'from-cyan-400 to-blue-500' },
+            { username: 'deeprajputofc', name: 'Deep Rajput', desc: 'I am an enthusiastic learner who enjoys gaining knowledge and building new skills. I believe in staying positive, helping others, and improving every day.', initial: 'D', gradient: 'from-teal-500 to-indigo-500' },
+            { username: 'shamim_offical_58958', name: 'Shamim', desc: 'I am a positive-minded person who enjoys learning, exploring new opportunities, and improving myself. I believe that dedication and persistence lead to success.', initial: 'S', gradient: 'from-pink-600 to-purple-600' },
+            { username: 'sxna.dgaf.', name: 'Sana', desc: 'I am a creative and curious individual who enjoys discovering new ideas and experiences. I believe in staying confident, respectful, and always willing to learn.', initial: 'S', gradient: 'from-rose-500 to-amber-500' }
+        ];
+
+        // Chapters datasets updated with direct Google Drive links (Mathematics completely removed)
+        const subjectsConfig = {
+            'Hindi': {
+                color: 'from-orange-500 to-amber-600',
+                chapters: [
+                    { num: 1, title: 'Hindi (NCERT) - Chapter 1 (QA)', url: 'https://drive.google.com/file/d/1jJ6abNZIrpeGYlvgdnOFxT0fmfC08oW5/view' },
+                    { num: 2, title: 'Hindi (Yashvi) - Chapter 1 (QA)', url: 'https://drive.google.com/file/d/1E6J0jmDiNafKYzkYIi9662aPkelGs8Ky/view' },
+                    { num: 3, title: 'Hindi (Yashvi) - Chapter 2 (QA)', url: 'https://drive.google.com/file/d/17sKQCs7jN1LH4mFJBR9aSR67InTtP4qu/view' },
+                    { num: 4, title: 'Hindi (Yashvi) - Chapter 3 (QA)', url: 'https://drive.google.com/file/d/1XnRm7i6fBCDKHhpZkl9KEms6jY8ponvJ/view' },
+                    { num: 5, title: 'Hindi (Yashvi) - Chapter 4 (QA)', url: 'https://drive.google.com/file/d/10ua2QVxoCt9aNunxvXjlKHF-ZRUUY5z/view' },
+                    { num: 6, title: 'Chapter 6', url: null },
+                    { num: 7, title: 'Chapter 7', url: null },
+                    { num: 8, title: 'Chapter 8', url: null },
+                    { num: 9, title: 'Chapter 9', url: null },
+                    { num: 10, title: 'Chapter 10', url: null }
+                ]
+            },
+            'English': {
+                color: 'from-blue-500 to-indigo-600',
+                chapters: [
+                    { num: 1, title: 'English Poorvi - Chapter 1 (QA)', url: 'https://drive.google.com/file/d/1ypGDREV11HsRWX4JqkgeDCRxE6ffN_On/view' },
+                    { num: 2, title: 'English Poorvi - Chapter 2', url: 'https://drive.google.com/file/d/14M5gUAQRkD9skl3ERJCMI7Rofes_mvcV/view' },
+                    { num: 3, title: 'English Poorvi - Chapter 3', url: 'https://drive.google.com/file/d/1lA3-kC2NXxcGpHBpBya8nBwVZ8Z7l036/view' },
+                    { num: 4, title: 'English Channel - Chapter 1 (QA)', url: 'https://drive.google.com/file/d/16nllz3myZxQSmt1l1URftJGkPpaW6ocj/view' },
+                    { num: 5, title: 'English Channel - Chapter 2 (QA)', url: 'https://drive.google.com/file/d/1QyQTe1p6NUgnKMSJ2qOXepeYUleKlgiZ/view' },
+                    { num: 6, title: 'English Channel - Chapter 3', url: 'https://drive.google.com/file/d/1UHM346aKI4daN-p6Rgm0KhM0miOmymHp/view' },
+                    { num: 7, title: 'English To Context - Chapter 2', url: 'https://drive.google.com/file/d/1PshPLT-vkhYkZpRDXNwe-BX808kgDQXU/view' },
+                    { num: 8, title: 'English To Context - Chapter 3', url: 'https://drive.google.com/file/d/1614PYC6z1xibJ44rkIafktcdzpFQWkX-/view' },
+                    { num: 9, title: 'Chapter 9', url: null },
+                    { num: 10, title: 'Chapter 10', url: null }
+                ]
+            },
+            'Science': {
+                color: 'from-emerald-500 to-teal-600',
+                chapters: [
+                    { num: 1, title: 'Chemical Reactions - Chapter 1 (QA)', url: 'https://drive.google.com/file/d/1vP7Qom2xfeaUfnAIz-xbfs54f-DYfHWw/view' },
+                    { num: 2, title: 'Chapter 2', url: null },
+                    { num: 3, title: 'Chapter 3', url: null },
+                    { num: 4, title: 'Chapter 4', url: null },
+                    { num: 5, title: 'Chapter 5', url: null },
+                    { num: 6, title: 'Chapter 6', url: null },
+                    { num: 7, title: 'Chapter 7', url: null },
+                    { num: 8, title: 'Chapter 8', url: null },
+                    { num: 9, title: 'Chapter 9', url: null },
+                    { num: 10, title: 'Chapter 10', url: null }
+                ]
+            },
+            'SST': {
+                color: 'from-purple-500 to-fuchsia-600',
+                chapters: [
+                    { num: 1, title: 'The Rise of Nationalism - Chapter 1', url: 'https://drive.google.com/file/d/1TGYAbSjXCv9GB1zhNoQeJrJOst-fyKL4/view' },
+                    { num: 2, title: 'Chapter 2', url: null },
+                    { num: 3, title: 'Chapter 3', url: null },
+                    { num: 4, title: 'Chapter 4', url: null },
+                    { num: 5, title: 'Chapter 5', url: null },
+                    { num: 6, title: 'Chapter 6', url: null },
+                    { num: 7, title: 'Chapter 7', url: null },
+                    { num: 8, title: 'Chapter 8', url: null },
+                    { num: 9, title: 'Chapter 9', url: null },
+                    { num: 10, title: 'Chapter 10', url: null }
+                ]
+            },
+            'IT (Computer)': {
+                color: 'from-cyan-500 to-sky-600',
+                chapters: [
+                    { num: 1, title: 'Digital Documentation - Chapter 1 (QA)', url: 'https://drive.google.com/file/d/1WHon_lgvgUQlnCLA35f36Sz6jrS3Ga0m/view' },
+                    { num: 2, title: 'Chapter 2', url: null },
+                    { num: 3, title: 'Chapter 3', url: null },
+                    { num: 4, title: 'Chapter 4', url: null },
+                    { num: 5, title: 'Chapter 5', url: null },
+                    { num: 6, title: 'Chapter 6', url: null },
+                    { num: 7, title: 'Chapter 7', url: null },
+                    { num: 8, title: 'Chapter 8', url: null },
+                    { num: 9, title: 'Chapter 9', url: null },
+                    { num: 10, title: 'Chapter 10', url: null }
+                ]
+            },
+            'Moral Science': {
+                color: 'from-teal-500 to-cyan-600',
+                chapters: [
+                    { num: 1, title: 'Moral Science - Chapter 1 (QA)', url: 'https://drive.google.com/file/d/1chv8MiEt4oRxT8lL0n-zNZIc-WBGahVN/view' },
+                    { num: 2, title: 'Moral Science - Chapter 2', url: 'https://drive.google.com/file/d/1ofSjMkz3j8qn-82tL4F-q6bjNspuK2RW/view' },
+                    { num: 3, title: 'Chapter 3', url: null },
+                    { num: 4, title: 'Chapter 4', url: null },
+                    { num: 5, title: 'Chapter 5', url: null },
+                    { num: 6, title: 'Chapter 6', url: null },
+                    { num: 7, title: 'Chapter 7', url: null },
+                    { num: 8, title: 'Chapter 8', url: null },
+                    { num: 9, title: 'Chapter 9', url: null },
+                    { num: 10, title: 'Chapter 10', url: null }
+                ]
+            }
+        };
+
+        // Redesigned Card Navigation Menu Toggle & Closes (behaves EXACTLY like student profile page modal)
+        const menuBtn = document.getElementById('menu-btn');
+        const navDropdown = document.getElementById('nav-dropdown');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navDropdown.classList.contains('hidden')) {
+                navDropdown.classList.remove('hidden');
+                setTimeout(() => {
+                    navDropdown.classList.remove('opacity-0');
+                    navDropdown.firstElementChild.classList.remove('scale-95');
+                }, 10);
+                document.body.classList.add('overflow-hidden');
+            } else {
+                hideDropdown();
+            }
+        });
+
+        if (closeMenuBtn) {
+            closeMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hideDropdown();
+            });
+        }
+
+        function hideDropdown() {
+            navDropdown.classList.add('opacity-0');
+            navDropdown.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                navDropdown.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        // Close navigation menu modal on page tap outside card
+        navDropdown.addEventListener('click', (e) => {
+            if (e.target === navDropdown) {
+                hideDropdown();
+            }
+        });
+
+        // Close navigation on clicking links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hideDropdown();
+            });
+        });
+
+        // Render Priority Members list
+        const grid = document.getElementById('members-grid');
+        const searchInput = document.getElementById('member-search');
+
+        function renderMembers(filterQuery = '') {
+            grid.innerHTML = '';
+            
+            const filtered = priorityMembers.filter(member => {
+                const query = filterQuery.toLowerCase();
+                return member.name.toLowerCase().includes(query) || member.username.toLowerCase().includes(query);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-10 text-center bg-slate-900/10 border border-slate-900 rounded-3xl w-full">
+                        <i class="fa-solid fa-user-slash text-slate-600 text-2xl mb-3"></i>
+                        <p class="text-slate-400 text-xs sm:text-sm font-medium">No matching priority members found.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((member) => {
+                const card = document.createElement('div');
+                card.className = "group relative glass-card hover:bg-slate-900/80 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between w-full min-h-[175px] h-full";
+                card.onclick = () => openProfileModal(member);
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br ${member.gradient} opacity-[0.03] group-hover:opacity-[0.08] rounded-bl-full transition-opacity duration-300"></div>
+                        
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr ${member.gradient} flex items-center justify-center text-white font-extrabold text-base shadow-lg shadow-indigo-500/5 flex-shrink-0">
+                                ${member.initial}
+                            </div>
+                            <div class="overflow-hidden">
+                                <h3 class="font-bold text-slate-200 group-hover:text-white transition-colors text-sm sm:text-base truncate">
+                                    ${member.name}
+                                </h3>
+                                <p class="text-[10px] sm:text-[11px] text-slate-500 font-mono mt-0.5 truncate font-sans">
+                                    @${member.username}
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-400 mt-3.5 leading-relaxed line-clamp-2">
+                            ${member.desc}
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-950/40 text-[10px] flex-shrink-0">
+                        <span class="text-slate-500 font-bold uppercase tracking-wider">CCDS Classmate</span>
+                        <span class="text-brand-400 font-bold group-hover:underline flex items-center gap-1">
+                            Hub Profile
+                            <i class="fa-solid fa-chevron-right text-[8px] group-hover:translate-x-0.5 transition-transform"></i>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Handle Search Bar Input
+        searchInput.addEventListener('input', (e) => {
+            renderMembers(e.target.value);
+        });
+
+        // Initialize Members grid
+        renderMembers();
+
+        // Dedicated Student profile modal controller
+        const profileModal = document.getElementById('profile-modal');
+        const modalAvatar = document.getElementById('modal-avatar');
+        const modalName = document.getElementById('modal-name');
+        const modalHandle = document.getElementById('modal-handle');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalIgLink = document.getElementById('modal-ig-link');
+
+        function openProfileModal(member) {
+            modalAvatar.className = `w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr ${member.gradient} flex items-center justify-center text-white font-black text-3xl sm:text-4xl mb-3 sm:mb-4 shadow-xl shadow-brand-500/15 flex-shrink-0`;
+            modalAvatar.innerText = member.initial;
+            modalName.innerText = member.name;
+            modalHandle.innerText = `@${member.username}`;
+            modalDesc.innerText = `"${member.desc}"`;
+            
+            // Map custom direct links appropriately
+            if (member.username === 'sxna.dgaf.') {
+                modalIgLink.href = `https://www.instagram.com/sxna.dgaf.?igsh=MW1ib2t1NDExaWxwNA==`;
+            } else if (member.username === 'ibrahimneveragainn') {
+                modalIgLink.href = `https://www.instagram.com/ibrahimneveragainn?igsh=M2N3ZGxzMG4ya2kz`;
+            } else {
+                modalIgLink.href = `https://instagram.com/${member.username}`;
+            }
+
+            profileModal.classList.remove('hidden');
+            setTimeout(() => {
+                profileModal.classList.remove('opacity-0');
+                profileModal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeProfileModal() {
+            profileModal.classList.add('opacity-0');
+            profileModal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                profileModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        // Close profile page modal when tapping outside content card
+        profileModal.addEventListener('click', (e) => {
+            if (e.target === profileModal) {
+                closeProfileModal();
+            }
+        });
+
+        // Subject modal controller
+        const subjectModal = document.getElementById('subject-modal');
+        const subjectModalHeader = document.getElementById('subject-modal-header');
+        const subjectModalTitle = document.getElementById('subject-modal-title');
+        const chaptersContainer = document.getElementById('chapters-container');
+
+        function openSubjectModal(subjectName) {
+            const config = subjectsConfig[subjectName];
+            if (!config) return;
+
+            subjectModalHeader.className = `p-5 sm:p-8 bg-gradient-to-r ${config.color} text-white relative flex-shrink-0`;
+            subjectModalTitle.innerText = subjectName;
+
+            // Generate Chapter Nodes 1 to 10
+            chaptersContainer.innerHTML = '';
+            config.chapters.forEach(ch => {
+                const chCard = document.createElement('div');
+                
+                // Styling active chapter demo VS blocked chapter
+                if (ch.url) {
+                    chCard.className = "p-3.5 bg-brand-950/40 hover:bg-brand-950/70 border border-brand-500/30 hover:border-brand-500/60 rounded-2xl transition-all flex items-center justify-between cursor-pointer group w-full";
+                    chCard.onclick = () => {
+                        window.open(ch.url, '_blank');
+                    };
+                    chCard.innerHTML = `
+                        <div class="flex items-center gap-3 overflow-hidden pr-2">
+                            <span class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-300 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                                ${ch.num}
+                            </span>
+                            <div class="overflow-hidden">
+                                <h5 class="font-bold text-xs sm:text-sm text-slate-100 group-hover:text-brand-300 transition-colors truncate">${ch.title}</h5>
+                                <p class="text-[9px] sm:text-[10px] text-brand-400 mt-0.5 truncate">Study Guide Active & Verified ✓</p>
+                            </div>
+                        </div>
+                        <span class="w-7 h-7 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-400 group-hover:scale-105 transition-transform flex-shrink-0">
+                            <i class="fa-solid fa-file-pdf text-[11px]"></i>
+                        </span>
+                    `;
+                } else {
+                    chCard.className = "p-3.5 bg-slate-950/60 border border-slate-800/80 hover:border-slate-800 rounded-2xl transition-all flex items-center justify-between cursor-pointer group w-full";
+                    chCard.onclick = () => {
+                        showToast('Available Soon 🚀');
+                    };
+                    chCard.innerHTML = `
+                        <div class="flex items-center gap-3 overflow-hidden pr-2">
+                            <span class="w-8 h-8 rounded-lg bg-slate-900 text-slate-400 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                                ${ch.num}
+                            </span>
+                            <div class="overflow-hidden">
+                                <h5 class="font-bold text-xs sm:text-sm text-slate-300 truncate">Chapter ${ch.num}</h5>
+                                <p class="text-[9px] sm:text-[10px] text-slate-500 mt-0.5 truncate">Content is being curated</p>
+                            </div>
+                        </div>
+                        <span class="w-7 h-7 rounded-lg bg-slate-900/60 flex items-center justify-center text-slate-600 flex-shrink-0">
+                            <i class="fa-solid fa-lock text-[9px]"></i>
+                        </span>
+                    `;
+                }
+                chaptersContainer.appendChild(chCard);
+            });
+
+            subjectModal.classList.remove('hidden');
+            setTimeout(() => {
+                subjectModal.classList.remove('opacity-0');
+                subjectModal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeSubjectModal() {
+            subjectModal.classList.add('opacity-0');
+            subjectModal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                subjectModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        // Close subject directory modal when tapping outside
+        subjectModal.addEventListener('click', (e) => {
+            if (e.target === subjectModal) {
+                closeSubjectModal();
+            }
+        });
+
+        // Premium Toast Notifications System
+        const toastContainer = document.getElementById('toast-container');
+        const toastMessage = document.getElementById('toast-message');
+        let toastTimeout;
+
+        // Custom responsive alert toast
+        function showToast(message) {
+            clearTimeout(toastTimeout);
+            toastMessage.innerText = message;
+            
+            toastContainer.classList.remove('hidden');
+            setTimeout(() => {
+                toastContainer.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+
+            toastTimeout = setTimeout(() => {
+                toastContainer.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    toastContainer.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+
+        // Clipboard Copy Action for support email
+        function copySupportEmail() {
+            const textarea = document.createElement('textarea');
+            textarea.value = 'assignhub6721@gmail.com';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Support Email copied to clipboard! 📋');
+        }
+    </script>
+
+</body>
+</html>
